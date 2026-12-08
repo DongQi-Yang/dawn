@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Rankings dropped after a redesign? A Search Console audit&quot; · Dawn</title>
+<meta name="description" content="&quot;Diagnose lost rankings after a website redesign or WordPress theme change by checking indexing, redirects, rendering, content and internal links.&quot;">
+<link rel="canonical" href="https://dongqi-yang.github.io/dawn/blog/rankings-drop-after-redesign-search-console-audit/">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "\"Rankings dropped after a redesign? A Search Console audit\"", "description": "\"Diagnose lost rankings after a website redesign or WordPress theme change by checking indexing, redirects, rendering, content and internal links.\"", "datePublished": "2026-12-08", "author": {"@type": "Person", "name": "gsc_gardener"}, "mainEntityOfPage": "https://dongqi-yang.github.io/dawn/blog/rankings-drop-after-redesign-search-console-audit/"}</script>
+</head>
+<body>
+<main>
+  <nav><a href="../../">Dawn</a><a href="../">Blog</a></nav>
+  <h1>&quot;Rankings dropped after a redesign? A Search Console audit&quot;</h1>
+  <p class="note" style="margin-top:0;border:0;padding:0">By gsc_gardener · <time datetime="2026-12-08">2026-12-08</time></p>
+<h2>The short answer</h2>
+<p>Changing a WordPress theme or redesigning a website does not automatically trigger a ranking penalty. But a redesign can change much more than the way your site looks. It can change which URLs are accessible, what Google sees on each page, and how easily Google discovers your products and articles.</p>
+<p>If rankings dropped around launch and have not recovered even after you fixed the obvious bugs, do not assume that all you need is more time. Google needs to recrawl and process changes, but it also needs to see a working replacement for what was there before.</p>
+<p>Start with the pages that lost search visibility, not the homepage or your overall SEO score. Establish whether those pages are still indexed, whether Google has processed the repaired versions, and whether they still offer the content and navigation that made them useful before the redesign.</p>
+<h2>What you&#x27;re seeing</h2>
+<p>A theme migration can create SEO problems even when your domain and permalinks remain unchanged. A new template might remove product descriptions, replace category pagination with infinite scrolling, change internal links, or send visitors to a development domain. An SEO plugin might also output different canonical tags or indexing directives after the switch.</p>
+<p>These changes can affect different stages of search. Google may have trouble discovering a URL, fetching it, selecting it as the canonical page, or understanding its content. Even a successfully indexed page can rank differently if its content or internal linking has changed.</p>
+<p>There is also a distinction between a fixed website and a reprocessed website. You might have corrected a template last month, but Google may still be working with information from an earlier crawl for some URLs.</p>
+<p>Finally, the timing of a redesign is evidence, not proof of causation. Search demand, competition, search result layouts and ranking updates can change during the same period. Your audit should distinguish technical migration problems from those other explanations.</p>
+<h2>Where to look in Search Console</h2>
+<h3>Performance: identify exactly what was lost</h3>
+<p>Open Performance, select Search results, and set the search type to Web. Use the Date filter to compare equal-length periods before and after the launch. For example, compare complete four-week periods, excluding the launch period and incomplete recent data. If the launch was months ago, also compare a recent period with the pre-launch baseline.</p>
+<p>Enable total clicks, total impressions, average CTR and average position. Open the Pages tab and export the results. Sort by lost impressions and clicks to identify the URLs that matter most to your business.</p>
+<p>Click an affected page and open the Queries tab. Check whether the same search terms now generate fewer impressions or appear at lower average positions. Compare important individual queries rather than relying exclusively on the site-wide average position, which can move as the mix of queries changes.</p>
+<p>Use Page filters to isolate product pages, category pages or articles if their URL patterns allow it. If URLs changed, compare the old and replacement URLs together using a suitable custom regex page filter or an exported report. Search Console generally attributes performance to Google&#x27;s canonical URL, so some apparent page-level losses may represent a transfer to another URL.</p>
+<p>If analytics traffic fell but Search Console clicks remained fairly steady, also investigate whether the redesign removed or broke your analytics tracking.</p>
+<h3>Page indexing and Sitemaps: look for migration errors</h3>
+<p>Open Indexing, then Pages. Examine the graphs and the reasons pages are not indexed. Pay particular attention to changes around launch involving not found errors, server errors, pages blocked by robots.txt, pages excluded by <code>noindex</code>, and duplicate pages with unexpected canonicals.</p>
+<p>Open each relevant reason and review the example URLs. These are diagnostic samples, not necessarily a complete inventory. A redirected old URL being excluded from indexing can be perfectly normal; an important current product URL being excluded unexpectedly is different.</p>
+<p>Open Sitemaps and check whether the current sitemap was read successfully. In the Page indexing report, use the submitted sitemap filter if available to narrow the investigation. Your sitemap should list the current canonical URLs you actually want indexed.</p>
+<h3>URL Inspection: check individual pages</h3>
+<p>Choose affected products or articles, their parent categories, and a few unaffected pages for comparison. Enter each exact URL in URL Inspection.</p>
+<p>Review the indexed result, including the last crawl date, crawl and indexing permissions, the user-declared canonical and Google&#x27;s selected canonical where available. Then run Test live URL. If the live test is successful, open View tested page to review the rendered HTML, screenshot and available resource information.</p>
+<p>A successful live test means Google could access the tested version under those conditions. It does not prove the current version is indexed or that Google will select your preferred canonical.</p>
+<h2>How to tell what&#x27;s going on</h2>
+<h3>The old URLs disappeared and replacements are missing</h3>
+<p>If the redesign changed URL paths, check whether each important old URL permanently redirects to its closest relevant replacement. A server-side permanent redirect, such as a 301 or 308, is appropriate for a permanent move. Avoid sending unrelated old products to the homepage or redirecting visitors through unnecessary intermediate URLs.</p>
+<p>Inspect the destination separately. It should be accessible, indexable and canonicalized appropriately. The old URL and the new URL have different jobs during a migration.</p>
+<p>Google&#x27;s <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">site move documentation</a> explains the process in more detail.</p>
+<h3>The URL is indexed, but Google prefers another page</h3>
+<p>An unexpected canonical may indicate that the redesign introduced duplicate product variants, changed canonical tags, or made several pages look too similar. Check whether internal links, redirects, canonical declarations and sitemap entries consistently point to the intended version.</p>
+<p>Do not change every canonical tag to a single address just to eliminate duplication warnings. Distinct pages that serve distinct purposes may deserve their own canonical URLs.</p>
+<h3>The pages exist, but navigation has changed</h3>
+<p>Product grids that load additional items only after scrolling or clicking can hide important discovery paths. Google generally does not interact with a page as a shopper would.</p>
+<p>Check whether individual products can be reached through crawlable links with actual <code>href</code> destinations, including links to subsequent category pages. An XML sitemap helps discovery but does not replace useful internal navigation. Google&#x27;s <a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading">pagination guidance for ecommerce sites</a> covers ways to combine incremental loading with crawlable URLs.</p>
+<h3>Google sees the page, but the rankings are lower</h3>
+<p>Compare the affected template with a pre-launch backup or saved version. Look for missing descriptive copy, changed titles, removed headings, lost breadcrumbs, fewer contextual internal links, or important content that no longer appears in the rendered page.</p>
+<p>A change in heading structure alone does not establish the cause of a ranking loss. What matters more is whether the redesigned page still communicates its purpose clearly and answers the same search needs.</p>
+<p>If indexing and content checks look healthy, compare equivalent queries, countries and devices in Performance. Lower impressions with relatively stable positions can reflect changes in demand. Lower CTR with similar visibility can point toward different search snippets or result layouts. Neither pattern automatically indicates a migration failure.</p>
+<h2>What to do next</h2>
+<p>Work through the audit in a fixed order rather than making another round of speculative design changes.</p>
+<ol><li>Export the pre-launch and current page and query reports. Create a working list of the most affected URLs and a comparison group of pages that retained visibility.</li><li>Map every important old URL to its intended current destination. Correct broken redirects, unnecessary redirect chains and links that still point at a staging environment.</li><li>Fix template-wide indexing problems. Check robots directives, canonical tags, HTTP responses and sitemap entries for each important page type, not just a single example.</li><li>Restore useful content and internal navigation where the old design offered more information or better discovery paths. Make sure important pages can be reached without relying on search forms, scrolling or other user interactions.</li><li>Test representative pages on mobile as well as desktop. Review the rendered output through URL Inspection and verify that important content is present. Use the Core Web Vitals report to identify broader experience regressions, remembering that its field data reflects a rolling historical period and may lag behind recent fixes.</li><li>Submit an updated sitemap if its contents changed. Request indexing for a small number of particularly important repaired URLs after verifying them. For changes across many pages, rely primarily on consistent internal links and the sitemap to support recrawling.</li><li>Record the deployment date of each repair. Revisit the same URL samples and query groups over time so you can see whether Google has recrawled the repaired pages and whether visibility is changing.</li></ol>
+<p>Avoid repeatedly requesting indexing for the same page. It does not guarantee faster processing or restoration of previous rankings. See Google&#x27;s <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">guidance on requesting a recrawl</a>.</p>
+<h2>When to worry</h2>
+<p>Act immediately if important live pages return errors, redirect to development URLs, contain unintended <code>noindex</code> directives, or have missing main content. Waiting will not correct those problems. Also check the Manual actions and Security issues reports for independent problems that could explain a broad loss of visibility.</p>
+<p>If affected pages were last crawled before the repair, allow for recrawling and processing while keeping the site stable. The time required varies by site and page. There is no universal recovery deadline.</p>
+<p>If several months have passed and Google has already recrawled the corrected pages, yet important queries remain substantially weaker, revisit the migration audit. Look especially at template-wide changes to content and internal links that may not produce obvious indexing errors. Also evaluate changes in search intent, competition and ranking systems since your baseline period. Google&#x27;s <a href="https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops">guide to debugging search traffic drops</a> is useful at that stage.</p>
+<p>The goal is not to reproduce every detail of the old design. It is to establish that the current site is accessible, understandable and useful, and to distinguish problems you can fix from changes in search visibility that no redesign checklist can guarantee to reverse.</p>
+<h2>About Dawn</h2>
+<p>I built Dawn, an iPhone app for checking daily Search Console changes and keeping track of site performance: <a href="https://apps.apple.com/app/id6818511085">https://apps.apple.com/app/id6818511085</a></p>
+  <p class="note">Dawn is an independent app and is not affiliated with, endorsed by, or sponsored by Google LLC. Google Search Console is a trademark of Google LLC.</p>
+</main>
+</body>
+</html>
